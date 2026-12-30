@@ -24,6 +24,19 @@ describe('initRendererSentry', () => {
     )
   })
 
+  // @sentry/electron 8 turned both on by default.
+  it('keeps IP address and request body collection off', () => {
+    window.sentryEnabled = true
+
+    initRendererSentry()
+
+    expect(init).toHaveBeenCalledWith(
+      expect.objectContaining({
+        dataCollection: { userInfo: false, httpBodies: [] },
+      }),
+    )
+  })
+
   it('does not initialize Sentry when the flag is disabled', () => {
     window.sentryEnabled = false
 
