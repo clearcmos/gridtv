@@ -1,4 +1,3 @@
-import * as Sentry from '@sentry/electron/main'
 import { BrowserWindow, Event as ElectronEvent, app, ipcMain } from 'electron'
 import started from 'electron-squirrel-startup'
 import fs from 'fs'
@@ -25,11 +24,6 @@ import {
   STREAM_SESSION_MODES,
   type StreamSessionMode,
 } from '../mediaConfig'
-import {
-  SENTRY_ENABLED_SWITCH,
-  SENTRY_OPTIONS,
-  sentryEnabledSwitchValue,
-} from '../sentryConfig'
 import { TWITCH_QUALITIES, type TwitchQuality } from '../twitchPlayer'
 import { createSessionHostResolver, ensureValidURL } from '../util'
 import { startGridtv } from './bootstrap'
@@ -178,9 +172,6 @@ export interface StreamwallConfig {
       template: string
       interval: number
     }
-  }
-  telemetry: {
-    sentry: boolean
   }
   playlist: {
     view: number
@@ -471,12 +462,6 @@ function parseArgs(): StreamwallConfig {
       describe: 'Time interval (in seconds) between votes (0 to disable)',
       number: true,
       default: 0,
-    })
-    .group(['telemetry.sentry'], 'Telemetry')
-    .option('telemetry.sentry', {
-      describe: 'Enable error reporting to Sentry',
-      boolean: true,
-      default: true,
     })
     // Configured only via `[[playlist]]` tables in config.toml (or --config);
     // not exposed as an individual CLI flag since it's a list of tables.
@@ -1142,9 +1127,6 @@ startGridtv({
   parseArgs,
   resolveConfigInitError,
   setLogLevel,
-  initializeSentry: () => Sentry.init(SENTRY_OPTIONS),
-  sentryEnabledSwitch: SENTRY_ENABLED_SWITCH,
-  sentryEnabledSwitchValue,
   updateApp: updateElectronApp,
   runMain: main,
   log,

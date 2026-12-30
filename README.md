@@ -195,16 +195,6 @@ external control endpoint. No control server or control client is bundled, and
 the uplink remains inactive unless `control.endpoint` is explicitly configured.
 It is not required for the self-contained wall.
 
-### Telemetry
-
-gridtv reports uncaught errors to a Sentry project (`telemetry.sentry`, default
-`true`). This covers the main process and every renderer the app fully authors
-(the background and overlay layers); it deliberately does **not** cover the
-per-stream views, since those load arbitrary third-party URLs and attaching
-error reporting there would leak that content's context to Sentry. To opt out,
-set `sentry = false` under `[telemetry]` in your config file (see
-`example.config.toml`) or pass `--telemetry.sentry=false` on the command line.
-
 ## Data sources
 
 gridtv can load stream data from both JSON APIs and TOML files. Data sources can be specified in a config file (see `example.config.toml`) or the command line:

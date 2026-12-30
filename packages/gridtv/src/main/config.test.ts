@@ -47,7 +47,6 @@ function baseConfig() {
       announce: { template: 't', interval: 60, delay: 30 },
       vote: { template: 't', interval: 0 },
     },
-    telemetry: { sentry: true },
   }
 }
 
@@ -383,6 +382,13 @@ describe('findUnknownConfigKeys', () => {
     expect(findUnknownConfigKeys({ grid: { count: 3 } })).toEqual([
       'grid.count',
     ])
+  })
+
+  // Config files written for 0.10.0 and earlier can still have this section.
+  test('names the removed telemetry section, which does not stop startup', () => {
+    const telemetry = { sentry: false }
+    expect(findUnknownConfigKeys({ telemetry })).toEqual(['telemetry'])
+    expect(() => validateConfig({ ...baseConfig(), telemetry })).not.toThrow()
   })
 
   test('names a misspelled nested key', () => {

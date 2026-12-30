@@ -148,8 +148,7 @@ Not renamed (intentional):
 
 - Both workspaces enforce at least 80 percent line and branch coverage.
 - The app coverage run excludes `src/main/index.ts`,
-  `src/preload/sentryPreload.ts`, `src/renderer/background.tsx`, and
-  `src/renderer/overlay.tsx`, which are side-effect-only process entry points
+  `src/renderer/background.tsx`, and `src/renderer/overlay.tsx`, which are side-effect-only process entry points
   that cannot be safely imported into a unit-test process. It also excludes the
   separately measured shared workspace. `src/main/bootstrap.ts` directly tests
   final startup wiring.
@@ -181,6 +180,14 @@ Not renamed (intentional):
   pinned lockfile as build-environment risk, not shipped runtime risk, and must
   be re-reviewed on dependency updates. Do not use `npm audit fix --force` to
   bypass that review.
+
+### 2026-12-30: No Sentry error reporting
+
+- Streamwall's Sentry reporting is removed. Its address belongs to Streamwall's
+  own Sentry project, so reports from gridtv went to people who do not maintain
+  it. Do not bring it back when copying code from upstream.
+- A `[telemetry]` section in an existing config file is ignored with the usual
+  unknown-key warning.
 
 ## Release process
 
