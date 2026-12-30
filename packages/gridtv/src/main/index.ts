@@ -26,8 +26,8 @@ import {
   type StreamSessionMode,
 } from '../mediaConfig'
 import {
-  SENTRY_OPTIONS,
   SENTRY_ENABLED_SWITCH,
+  SENTRY_OPTIONS,
   sentryEnabledSwitchValue,
 } from '../sentryConfig'
 import { TWITCH_QUALITIES, type TwitchQuality } from '../twitchPlayer'
