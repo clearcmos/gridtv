@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/electron/renderer'
-import { SENTRY_DSN } from '../sentryConfig'
+import { SENTRY_OPTIONS } from '../sentryConfig'
 
 declare global {
   interface Window {
@@ -16,6 +16,6 @@ declare global {
  */
 export function initRendererSentry(): void {
   if (window.sentryEnabled) {
-    Sentry.init({ dsn: SENTRY_DSN })
+    Sentry.init(SENTRY_OPTIONS)
   }
 }

@@ -26,7 +26,7 @@ import {
   type StreamSessionMode,
 } from '../mediaConfig'
 import {
-  SENTRY_DSN,
+  SENTRY_OPTIONS,
   SENTRY_ENABLED_SWITCH,
   sentryEnabledSwitchValue,
 } from '../sentryConfig'
@@ -1142,7 +1142,7 @@ startGridtv({
   parseArgs,
   resolveConfigInitError,
   setLogLevel,
-  initializeSentry: () => Sentry.init({ dsn: SENTRY_DSN }),
+  initializeSentry: () => Sentry.init(SENTRY_OPTIONS),
   sentryEnabledSwitch: SENTRY_ENABLED_SWITCH,
   sentryEnabledSwitchValue,
   updateApp: updateElectronApp,
