@@ -6,16 +6,12 @@ interface TestConfig {
   log: {
     level: 'debug' | 'info'
   }
-  telemetry: {
-    sentry: boolean
-  }
 }
 
 function makeOptions(
   config: TestConfig = {
     help: false,
     log: { level: 'info' },
-    telemetry: { sentry: false },
   },
 ) {
   const appendSwitch = vi.fn()
@@ -34,9 +30,6 @@ function makeOptions(
     parseArgs: vi.fn(() => config),
     resolveConfigInitError: vi.fn(() => ({ action: 'rethrow' as const })),
     setLogLevel: vi.fn(),
-    initializeSentry: vi.fn(),
-    sentryEnabledSwitch: 'gridtv-sentry-enabled',
-    sentryEnabledSwitchValue: vi.fn((enabled) => String(enabled)),
     updateApp: vi.fn(),
     runMain: vi.fn(async () => undefined),
     log: {
@@ -64,14 +57,12 @@ describe('startGridtv', () => {
     const { options, app } = makeOptions({
       help: true,
       log: { level: 'debug' },
-      telemetry: { sentry: true },
     })
 
     startGridtv(options)
 
     expect(options.initLogger).toHaveBeenCalledOnce()
     expect(options.setLogLevel).toHaveBeenCalledWith('debug')
-    expect(options.initializeSentry).not.toHaveBeenCalled()
     expect(options.updateApp).not.toHaveBeenCalled()
     expect(app.whenReady).not.toHaveBeenCalled()
   })
@@ -82,9 +73,6 @@ describe('startGridtv', () => {
     startGridtv(options)
     await vi.waitFor(() => expect(options.runMain).toHaveBeenCalledOnce())
 
-    expect(options.initializeSentry).not.toHaveBeenCalled()
-    expect(options.sentryEnabledSwitchValue).toHaveBeenCalledWith(false)
-    expect(appendSwitch).toHaveBeenCalledWith('gridtv-sentry-enabled', 'false')
     expect(options.updateApp).not.toHaveBeenCalled()
     expect(app.setDesktopName).toHaveBeenCalledWith('gridtv.desktop')
     expect(appendSwitch).toHaveBeenCalledWith('high-dpi-support', '1')
@@ -93,19 +81,6 @@ describe('startGridtv', () => {
     expect(options.runMain).toHaveBeenCalledWith(
       expect.objectContaining({ help: false }),
     )
-  })
-
-  it('initializes Sentry when telemetry is enabled', async () => {
-    const { options } = makeOptions({
-      help: false,
-      log: { level: 'info' },
-      telemetry: { sentry: true },
-    })
-
-    startGridtv(options)
-    await vi.waitFor(() => expect(options.runMain).toHaveBeenCalledOnce())
-
-    expect(options.initializeSentry).toHaveBeenCalledOnce()
   })
 
   it('initializes updates and omits the Linux desktop name elsewhere', async () => {

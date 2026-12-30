@@ -115,11 +115,6 @@ json-url = []
 #endpoint = "http://localhost:8404"
 #key = "super-secret"
 
-[telemetry]
-# Whether to report uncaught errors to gridtv's Sentry project. Enabled
-# by default; uncomment to opt out.
-#sentry = false
-
 # Cycle a grid cell through a fixed list of stream URLs on an interval,
 # independent of manual placement or any data source. Add one [[playlist]]
 # table per cell you want to cycle; cells without one behave as usual.

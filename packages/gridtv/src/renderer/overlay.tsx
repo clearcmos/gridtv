@@ -4,7 +4,6 @@ import { useEffect, useState } from 'preact/hooks'
 import { useHotkeys } from 'react-hotkeys-hook'
 import { StreamwallLayerGlobal } from '../preload/layerPreload'
 import type { WallShortcutBridge } from '../wallShortcuts'
-import { initRendererSentry } from './initSentry'
 import { Overlay } from './OverlayRoot'
 
 import '@fontsource/noto-sans'
@@ -15,8 +14,6 @@ declare global {
     streamwallLayer: StreamwallLayerGlobal
   }
 }
-
-initRendererSentry()
 
 const shortcutBridge: WallShortcutBridge = {
   send: (input) => window.streamwallLayer.sendShortcutInput(input),

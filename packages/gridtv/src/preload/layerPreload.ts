@@ -5,7 +5,6 @@ import {
   type WallControlCommand,
 } from 'gridtv-shared'
 import type { WallShortcut, WallShortcutInput } from '../wallShortcuts'
-import './sentryPreload'
 
 const api = {
   openDevTools: () => ipcRenderer.send('devtools-overlay'),

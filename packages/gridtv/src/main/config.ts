@@ -114,9 +114,6 @@ const streamwallConfigSchema = z.object({
       interval: nonNegativeNumber,
     }),
   }),
-  telemetry: z.object({
-    sentry: z.boolean(),
-  }),
   // Each entry cycles the given view through a fixed list of stream URLs on
   // an interval, independent of whatever data source populates the wall.
   playlist: z

@@ -5,9 +5,6 @@ interface BootstrapConfig {
   log: {
     level: string
   }
-  telemetry: {
-    sentry: boolean
-  }
 }
 
 interface BootstrapAppPort {
@@ -33,9 +30,6 @@ export interface GridtvBootstrapOptions<C extends BootstrapConfig> {
   parseArgs(): C
   resolveConfigInitError(error: unknown): ConfigInitErrorOutcome
   setLogLevel(level: C['log']['level']): void
-  initializeSentry(): void
-  sentryEnabledSwitch: string
-  sentryEnabledSwitchValue(enabled: boolean): string
   updateApp(): void
   runMain(config: C): Promise<void>
   log: BootstrapLogger
@@ -76,15 +70,6 @@ export function startGridtv<C extends BootstrapConfig>(
   if (config.help) {
     return
   }
-
-  options.log.debug('Initializing Sentry...')
-  if (config.telemetry.sentry) {
-    options.initializeSentry()
-  }
-  options.app.commandLine.appendSwitch(
-    options.sentryEnabledSwitch,
-    options.sentryEnabledSwitchValue(config.telemetry.sentry),
-  )
 
   if (options.platform !== 'linux') {
     options.updateApp()

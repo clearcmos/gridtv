@@ -34,7 +34,7 @@ grep -q "Grid dimensions" "${help_output}"
 startup_output="${smoke_dir}/startup.log"
 set +e
 XDG_CONFIG_HOME="${smoke_dir}/config" xvfb-run -a timeout 15s \
-  "${executable}" "${electron_flags[@]}" --no-telemetry.sentry \
+  "${executable}" "${electron_flags[@]}" \
   >"${startup_output}" 2>&1
 exit_code=$?
 set -e

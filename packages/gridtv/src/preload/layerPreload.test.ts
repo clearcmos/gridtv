@@ -10,7 +10,6 @@ vi.mock('electron', () => ({
   contextBridge: { exposeInMainWorld },
   ipcRenderer: { invoke, send, on, off },
 }))
-vi.mock('./sentryPreload', () => ({}))
 
 type LayerApi = {
   control: (command: unknown) => void

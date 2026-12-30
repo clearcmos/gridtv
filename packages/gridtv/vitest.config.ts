@@ -44,7 +44,6 @@ export default defineConfig({
         // These process bootstrap files are exercised by the packaged startup
         // smoke test rather than imported into a unit-test process.
         'src/main/index.ts',
-        'src/preload/sentryPreload.ts',
         'src/renderer/background.tsx',
         'src/renderer/overlay.tsx',
       ],
