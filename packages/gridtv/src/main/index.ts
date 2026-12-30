@@ -26,8 +26,8 @@ import {
   type StreamSessionMode,
 } from '../mediaConfig'
 import {
-  SENTRY_DSN,
   SENTRY_ENABLED_SWITCH,
+  SENTRY_OPTIONS,
   sentryEnabledSwitchValue,
 } from '../sentryConfig'
 import { TWITCH_QUALITIES, type TwitchQuality } from '../twitchPlayer'
@@ -1142,7 +1142,7 @@ startGridtv({
   parseArgs,
   resolveConfigInitError,
   setLogLevel,
-  initializeSentry: () => Sentry.init({ dsn: SENTRY_DSN }),
+  initializeSentry: () => Sentry.init(SENTRY_OPTIONS),
   sentryEnabledSwitch: SENTRY_ENABLED_SWITCH,
   sentryEnabledSwitchValue,
   updateApp: updateElectronApp,
