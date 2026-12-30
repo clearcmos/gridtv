@@ -353,7 +353,7 @@ export default class StreamWindow extends EventEmitter<StreamWindowEventMap> {
 
     const backgroundView = new WebContentsView({
       webPreferences: {
-        preload: path.join(__dirname, 'layerPreload.js'),
+        preload: path.join(__dirname, 'layerPreload.cjs'),
       },
     })
     backgroundView.setBackgroundColor('#0000')
@@ -373,7 +373,7 @@ export default class StreamWindow extends EventEmitter<StreamWindowEventMap> {
     const overlayView = new WebContentsView({
       webPreferences: {
         contextIsolation: true,
-        preload: path.join(__dirname, 'layerPreload.js'),
+        preload: path.join(__dirname, 'layerPreload.cjs'),
       },
     })
     overlayView.setBackgroundColor('#0000')
@@ -767,7 +767,7 @@ export default class StreamWindow extends EventEmitter<StreamWindowEventMap> {
     } = this
     const view = new WebContentsView({
       webPreferences: {
-        preload: path.join(__dirname, 'mediaPreload.js'),
+        preload: path.join(__dirname, 'mediaPreload.cjs'),
         nodeIntegration: false,
         contextIsolation: true,
         backgroundThrottling: false,
